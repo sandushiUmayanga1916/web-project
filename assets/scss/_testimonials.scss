@@ -1,0 +1,165 @@
+// Testimonials Section Styles
+.testimonials-section {
+    background-color: $white;
+     padding: $section-padding 0;
+
+    @include respond-to(xs) {
+        padding: $section-padding-mobile 0;
+    }
+
+    .section-title {
+        @include section-title;
+    }
+
+    .testimonialsSwiper {
+        padding: 40px 0;
+        position: relative;
+
+        .testimonial-card {
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            margin: 0 20px;
+            transition: all $transition-base;
+
+            @include respond-to(xs) {
+                padding: 40px 25px;
+                margin: 0 10px;
+            }
+
+            &:hover {
+                box-shadow: $shadow-xl;
+                transform: translateY(-5px);
+            }
+
+            // Top Right Quote Icon
+            .quote-icon {
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                width: auto;
+                height: auto;
+                background: transparent;
+                border-radius: 0;
+                box-shadow: none;
+
+                @include respond-to(xs) {
+                    top: 15px;
+                    right: 15px;
+                }
+
+                i {
+                    font-size: 40px;
+                    color: $dark-blue;
+
+                    @include respond-to(xs) {
+                        font-size: 30px;
+                    }
+                }
+            }
+
+            // Bottom Left Quote Icon (add this to HTML as second quote icon)
+            &::before {
+                content: '\f10e'; // FontAwesome quote-left icon
+                font-family: 'Font Awesome 5 Free';
+                font-weight: 900;
+                position: absolute;
+                bottom: 20px;
+                left: 20px;
+                font-size: 40px;
+                color: $dark-blue;
+                transform: rotate(180deg);
+
+                @include respond-to(xs) {
+                    font-size: 30px;
+                    bottom: 15px;
+                    left: 15px;
+                }
+            }
+
+            .testimonial-text {
+                font-size: $font-size-base;
+                line-height: $line-height-base;
+                color: $gray-dark;
+                margin-bottom: $spacer-lg;
+                font-style: italic;
+                position: relative;
+                padding: 0 20px;
+
+                @include respond-to(md) {
+                    font-size: $font-size-large;
+                    padding: 0 40px;
+                }
+            }
+
+            .testimonial-author {
+                margin-top: $spacer-md;
+
+                h5 {
+                    color: $primary-blue;
+                    font-weight: $font-weight-bold;
+                    font-size: $font-size-base;
+                    margin-bottom: 5px;
+                }
+
+                p {
+                    color: $gray-medium;
+                    font-size: $font-size-small;
+                    margin: 0;
+                }
+            }
+        }
+
+        // Navigation Buttons
+        .swiper-button-prev,
+        .swiper-button-next {
+            width: 50px;
+            height: 50px;
+            transition: all $transition-fast;
+
+            &::after {
+                font-size: 45px;
+                color: $gray-base;
+                font-weight: $font-weight-bold;
+            }
+
+            @include respond-to(xs) {
+                width: 40px;
+                height: 40px;
+
+                &::after {
+                    font-size: 16px;
+                }
+            }
+        }
+
+        .swiper-button-prev {
+            left: 0;
+
+            @include respond-to(xs) {
+                left: -5px;
+            }
+        }
+
+        .swiper-button-next {
+            right: 0;
+
+            @include respond-to(xs) {
+                right: -5px;
+            }
+        }
+
+        .swiper-button-disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+
+            &:hover {
+                background-color: $white;
+
+                &::after {
+                    color: $primary-blue;
+                }
+            }
+        }
+    }
+}

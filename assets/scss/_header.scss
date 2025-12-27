@@ -1,0 +1,163 @@
+// Header Styles
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: $z-index-header;
+      background: linear-gradient(to bottom, rgb(14, 47, 75) 0%, rgb(8, 100, 177) 100%);
+    transition: all $transition-base;
+    padding: 20px 0;
+
+    &.scrolled {
+        background-color: rgba($dark-blue, 0.95);
+        padding: 15px 0;
+        box-shadow: $shadow-md;
+    }
+
+    .navbar {
+        padding: 0;
+
+        .navbar-brand {
+            @include flex-center;
+            gap: 15px;
+            color: $white;
+            font-size: $font-size-h4;
+            font-weight: $font-weight-bold;
+
+            .logo-text {
+                margin-right: 10px;
+            }
+
+            .language-selector {
+                background-color: transparent;
+                color: $white;
+                padding: 5px 10px;
+                font-size: $font-size-small;
+                cursor: pointer;
+                transition: all $transition-fast;
+                border: none;
+
+                option {
+                    background-color: $dark-blue;
+                    color: $white;
+                }
+
+                &:hover,
+                &:focus {
+                    border-color: $white;
+                    outline: none;
+                }
+            }
+        }
+
+        .navbar-nav {
+            
+            .nav-item {
+                margin-left: 30px;
+
+                .nav-link {
+                    color: $white;
+                    font-weight: $font-weight-medium;
+                    font-size: $font-size-base;
+                    position: relative;
+                    transition: all $transition-fast;
+                    padding: 8px 0;
+
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        bottom: 0;
+                        left: 0;
+                        width: 0;
+                        height: 2px;
+                        background-color: $light-blue;
+                        transition: width $transition-base;
+                    }
+
+                    &:hover {
+                        color: $light-blue;
+
+                        &::after {
+                            width: 100%;
+                        }
+                    }
+                }
+            }
+        }
+
+        // Hamburger Menu
+        .hamburger {
+            border: none;
+            background: transparent;
+            padding: 0;
+            width: 30px;
+            height: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            outline: none;
+            margin-left: 20px;
+
+            .hamburger-line {
+                width: 100%;
+                height: 3px;
+                background-color: $white;
+                transition: all $transition-base;
+                border-radius: 2px;
+            }
+
+            &.active {
+                .hamburger-line {
+                    &:nth-child(1) {
+                        transform: rotate(45deg) translate(8px, 8px);
+                    }
+
+                    &:nth-child(2) {
+                        opacity: 0;
+                    }
+
+                    &:nth-child(3) {
+                        transform: rotate(-45deg) translate(8px, -8px);
+                    }
+                }
+            }
+
+            &:hover {
+                .hamburger-line {
+                    background-color: $light-blue;
+                }
+            }
+        }
+    }
+}
+
+// Mobile Menu Styles
+@include respond-to(xs) {
+    .header {
+        .navbar {
+            .navbar-collapse {
+                background-color: rgba($dark-blue, 0.98);
+                margin-top: 20px;
+                border-radius: $border-radius-md;
+                padding: 20px;
+
+                .navbar-nav {
+                    .nav-item {
+                        margin-left: 0;
+                        margin-bottom: 15px;
+
+                        &:last-child {
+                            margin-bottom: 0;
+                        }
+
+                        .nav-link {
+                            padding: 10px 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

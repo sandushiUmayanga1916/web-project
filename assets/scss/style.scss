@@ -1,0 +1,187 @@
+// Main SASS File - Import all partials
+
+// 1. Import Variables & Mixins first (global)
+@import 'variables';
+@import 'mixins';
+
+// 2. Global Styles
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: $font-primary;
+    font-size: $font-size-base;
+    line-height: $line-height-base;
+    color: $gray-dark;
+    background-color: $white;
+    overflow-x: hidden;
+}
+
+// Typography
+h1, h2, h3, h4, h5, h6 {
+    font-weight: $font-weight-bold;
+    line-height: $line-height-heading;
+    margin-bottom: $spacer-md;
+}
+
+h1 {
+    font-size: $font-size-h1;
+}
+
+h2 {
+    font-size: $font-size-h2;
+}
+
+h3 {
+    font-size: $font-size-h3;
+}
+
+h4 {
+    font-size: $font-size-h4;
+}
+
+h5 {
+    font-size: $font-size-h5;
+}
+
+p {
+    margin-bottom: $spacer;
+}
+
+a {
+    color: $primary-blue;
+    text-decoration: none;
+    transition: color $transition-fast;
+
+    &:hover {
+        color: $dark-blue;
+        text-decoration: none;
+    }
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+// Utility Classes
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.mb-0 {
+    margin-bottom: 0 !important;
+}
+
+.mt-1 {
+    margin-top: $spacer-sm;
+}
+
+.mt-2 {
+    margin-top: $spacer;
+}
+
+.mt-3 {
+    margin-top: $spacer-md;
+}
+
+.mb-1 {
+    margin-bottom: $spacer-sm;
+}
+
+.mb-2 {
+    margin-bottom: $spacer;
+}
+
+.mb-3 {
+    margin-bottom: $spacer-md;
+}
+
+// Container max-width override for better layout
+.container {
+    @include respond-to(xl) {
+        max-width: 1140px;
+    }
+}
+
+// 3. Import Component Styles
+@import 'header';
+@import 'hero';
+@import 'about';
+@import 'news';
+@import 'testimonials';
+@import 'contact';
+@import 'footer';
+
+// 4. Responsive Utilities
+@include respond-to(xs) {
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    h3 {
+        font-size: 24px;
+    }
+
+    h4 {
+        font-size: 20px;
+    }
+
+    h5 {
+        font-size: 18px;
+    }
+}
+
+// 5. Print Styles
+@media print {
+    .header,
+    .footer {
+        display: none;
+    }
+
+    body {
+        background-color: $white;
+    }
+}
+
+// 6. Loading Animation (optional)
+.loading {
+    @include flex-center;
+    min-height: 100vh;
+
+    &::after {
+        content: '';
+        width: 50px;
+        height: 50px;
+        border: 5px solid $gray-light;
+        border-top-color: $primary-blue;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+}
+
+@include keyframes(spin) {
+    to {
+        transform: rotate(360deg);
+    }
+}
