@@ -209,8 +209,8 @@ Each section has its own SASS partial file in `assets/scss/`:
 ## 🖼️ Adding Images
 
 Place your images in the `assets/images/` folder and update references:
-- `hero-illustration.png` - Hero section illustration
-- `news-1.jpg`, `news-2.jpg`, `news-3.jpg` - News cards
+- `banner.png` - Hero section illustration
+- `img1.png`, `img2.png`, `img3.png` - News cards
 
 ## ✅ Testing Checklist
 
